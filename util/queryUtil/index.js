@@ -1,4 +1,5 @@
 const logger = require( "../../services/Logger" );
+const { AppError } = require( "../../errors" );
 
 function getDbQueryStrings ( queryString = {} ) {
   let query = queryString.query || {},
@@ -16,7 +17,7 @@ function getDbQueryStrings ( queryString = {} ) {
       query = JSON.parse( query );
     } catch ( e ) {
       logger.error( { error: e, query } );
-      throw new Error( e );
+      throw new AppError( "Invalid query JSON", 400, "INVALID_QUERY" );
     }
   }
 

@@ -1,13 +1,14 @@
 {
   "name": "bare-express-server",
   "author": "Evan Bechtol <evanbechtol@gmail.com>",
-  "version": "1.1.1",
-  "description": "",
+  "version": "2.0.0",
+  "description": "Production-ready Express.js API scaffold with security, observability, and modular architecture",
   "main": "index.js",
   "scripts": {
-    "lint": "eslint -c .eslintrc.json ./* --ext .js",
+    "lint": "eslint -c .eslintrc.json . --ext .js",
     "test": "mocha test/* --reporter spec",
-    "start": "node index.js"
+    "start": "NODE_ENV=production node index.js",
+    "dev": "NODE_ENV=development node index.js"
   },
   "repository": {
     "type": "git",
@@ -18,22 +19,22 @@
   },
   "homepage": "https://github.com/evanbechtol/bare-express",
   "dependencies": {
-    "body-parser": "^1.19.0",
-    "compression": "^1.7.1",
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
     "express": "^4.21.2",
-    "mongoose": "^6.13.5",
-    "morgan": "^1.9.0",
-    "rotating-file-stream": "^1.3.2",
-    "winston": "^3.2.1"
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "mongoose": "^8.9.5",
+    "winston": "^3.17.0"
   },
   "devDependencies": {
-    "chai": "^4.2.0",
-    "eslint": "^5.15.3",
-    "eslint-plugin-node": "^8.0.1",
-    "mocha": "^10.2.0",
-    "nyc": "^14.0.0"
+    "chai": "^4.5.0",
+    "eslint": "^8.57.1",
+    "eslint-plugin-node": "^11.1.0",
+    "mocha": "^11.1.0",
+    "nyc": "^17.1.0"
   },
   "engines": {
-    "node": ">=6.0.0"
+    "node": ">=18.0.0"
   }
 }

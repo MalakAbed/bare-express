@@ -31,7 +31,7 @@ class MongooseService {
    * @returns {Promise} Returns the results of the query
    */
   count ( query ) {
-    return this.model.count( query ).exec();
+    return this.model.countDocuments( query ).exec();
   }
 
   /**

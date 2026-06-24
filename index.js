@@ -1,25 +1,43 @@
-const config = require( "./config" );
 const mongoose = require( "mongoose" );
+const config = require( "./config" );
 const logger = require( "./services/Logger" );
+const createApp = require( "./app" );
 
-const mongooseOptions = {
-  useUnifiedTopology: true,
-  useNewUrlParser: true
-};
+let server;
 
-mongoose.Promise = global.Promise;
+async function startServer () {
+  await mongoose.connect( config.dbUrl );
+  logger.info( "Database connection successful" );
 
-// Connect to the DB an initialize the app if successful
-mongoose.connect( config.dbUrl, mongooseOptions )
-  .then( () => {
-    logger.info( "Database connection successful" );
+  const app = createApp();
 
-    // Create express instance to setup API
-    const ExpressLoader = require( "./loaders/Express" );
-    new ExpressLoader();
-  } )
-  .catch( err => {
-    //eslint-disable-next-line
-    console.error( err );
-    logger.error( err );
+  server = app.listen( config.port, () => {
+    logger.info( `Express running, now listening on port ${config.port}` );
   } );
+
+  return server;
+}
+
+async function shutdown ( signal ) {
+  logger.info( `${signal} received, shutting down gracefully` );
+
+  if ( server ) {
+    await new Promise( ( resolve, reject ) => {
+      server.close( ( error ) => ( error ? reject( error ) : resolve() ) );
+    } );
+  }
+
+  await mongoose.connection.close();
+  logger.info( "Shutdown complete" );
+  // eslint-disable-next-line no-process-exit
+  process.exit( 0 );
+}
+
+process.on( "SIGTERM", () => shutdown( "SIGTERM" ) );
+process.on( "SIGINT", () => shutdown( "SIGINT" ) );
+
+startServer().catch( ( error ) => {
+  logger.error( "Failed to start server", { error: error.message, stack: error.stack } );
+  // eslint-disable-next-line no-process-exit
+  process.exit( 1 );
+} );

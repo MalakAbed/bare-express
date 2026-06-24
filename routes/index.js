@@ -1,22 +1,13 @@
-const template = require( "./routes-template" );
+const healthRouter = require( "./health" );
+const templateRouter = require( "./routes-template" );
+const { strictRateLimiter } = require( "../middleware/rateLimit" );
 
-const routes = app => {
-  app.use( ( req, res, next ) => {
-    res.setHeader( "Access-Control-Allow-Origin", "*" );
-    res.setHeader(
-      "Access-Control-Allow-Methods",
-      "GET, POST, OPTIONS, PUT, PATCH, DELETE"
-    );
-    res.setHeader(
-      "Access-Control-Allow-Headers",
-      "X-Requested-With, content-type, x-access-token, authorization"
-    );
-    res.setHeader( "Access-Control-Allow-Credentials", true );
-    res.removeHeader( "X-Powered-By" );
-    next();
-  } );
+const routes = ( app ) => {
+  app.use( "/health", healthRouter );
+  app.use( "/", templateRouter );
 
-  app.use( "/", template );
+  // Example of endpoint-sensitive throttling for write-heavy routes.
+  app.use( "/auth", strictRateLimiter );
 };
 
 module.exports = routes;

@@ -3,8 +3,15 @@
     "eslint:recommended",
     "plugin:node/recommended"
   ],
+  "env": {
+    "node": true,
+    "es2022": true
+  },
+  "globals": {
+    "fetch": "readonly"
+  },
   "rules": {
-    "node/no-unpublished-require": "none",
+    "node/no-unpublished-require": "off",
     "node/exports-style": [
       "error",
       "module.exports"

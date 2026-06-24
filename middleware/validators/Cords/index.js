@@ -10,12 +10,6 @@ module.exports = {
   userIsPresent
 };
 
-/**
- * @description Validate that an ID was provided and that it is valid
- * @param req {object} Express MW
- * @param res {object} Express MW
- * @param next {function} Express MW
- */
 function idIsPresent ( req, res, next ) {
   const id = req.query.id || req.params.id || null;
 
@@ -27,12 +21,6 @@ function idIsPresent ( req, res, next ) {
   }
 }
 
-/**
- * @description Validate that an Status was provided and that it is valid
- * @param req {object} Express MW
- * @param res {object} Express MW
- * @param next {function} Express MW
- */
 function statusIsPresent ( req, res, next ) {
   const status = req.query.status || req.params.status || null;
 
@@ -44,12 +32,6 @@ function statusIsPresent ( req, res, next ) {
   }
 }
 
-/**
- * @description Validate that a body was provided and that it is valid
- * @param req {object} Express MW
- * @param res {object} Express MW
- * @param next {function} Express MW
- */
 function bodyIsPresent ( req, res, next ) {
   const isValid = req.body
     && typeof req.body === "object"
@@ -62,12 +44,6 @@ function bodyIsPresent ( req, res, next ) {
   }
 }
 
-/**
- * @description Validate that user is present and valid
- * @param req {object} Express MW
- * @param res {object} Express MW
- * @param next {function} Express MW
- */
 function userIsPresent ( req, res, next ) {
   let user = req.query.user || req.params.user || null;
 
@@ -90,12 +66,6 @@ function userIsPresent ( req, res, next ) {
   }
 }
 
-/**
- * @description Validate that file is present and valid
- * @param req {object} Express MW
- * @param res {object} Express MW
- * @param next {function} Express MW
- */
 function fileIsPresent ( req, res, next ) {
   if ( req.file ) {
     next();

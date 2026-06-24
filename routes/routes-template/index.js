@@ -1,9 +1,9 @@
-const express = require( 'express' );
+const express = require( "express" );
+const asyncHandler = require( "../../middleware/asyncHandler" );
+const templateController = require( "../../controllers/templateController" );
 
-let router = express.Router();
+const router = express.Router();
 
-router.all( '/', ( req, res ) => {
-  res.send( { message : 'Hello from Express!' } );
-} );
+router.get( "/", asyncHandler( templateController.getRoot ) );
 
 module.exports = router;
